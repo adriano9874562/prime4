@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediStock Barrio | Stock y Precios de Medicamentos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-badge">MB</span>
+        <div>
+          <h1>MediStock Barrio</h1>
+          <p class="subtitle">Consulta stock y aparta sin hacer fila</p>
+        </div>
+      </div>
+
+      <button id="hamburger-btn" class="hamburger" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="nav-menu">
+        <button class="nav-btn active" data-target="sec-buscar">Buscar</button>
+        <button class="nav-btn" data-target="sec-boticas">Boticas</button>
+        <button class="nav-btn" data-target="sec-pedidos">Mis Pedidos (<span id="badge-count">0</span>)</button>
+        <button class="nav-btn" data-target="sec-ayuda">Ayuda</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- SECCIÓN 1: Buscar Medicamento -->
+    <section id="sec-buscar" class="view-section active">
+      <div class="hero-banner">
+        <h2>Encuentra tu medicamento y apártalo sin hacer fila</h2>
+        <p>Compara precios de marca y genérico en boticas cercanas antes de salir de casa.</p>
+      </div>
+
+      <form id="search-form" class="card search-bar">
+        <div>
+          <label for="med-query">Nombre del medicamento o principio activo</label>
+          <input type="text" id="med-query" placeholder="Ej. Amoxicilina, Paracetamol, Ibuprofeno..." />
+        </div>
+        <div>
+          <label for="sort-filter">Ordenar por</label>
+          <select id="sort-filter">
+            <option value="distance">Más cercana primero</option>
+            <option value="price">Menor precio genérico</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn-primary">Buscar Stock</button>
+        </div>
+      </form>
+
+      <div class="booking-layout">
+        <div>
+          <h3 class="section-title">Boticas con Stock Disponible</h3>
+          <div id="results-list" class="stack-list"></div>
+        </div>
+
+        <aside class="card order-panel">
+          <h3>Apartado para Recojo Rápido</h3>
+          <p id="selected-item-info" class="muted-text">Elige una opción (Marca o Genérico) de la lista.</p>
+
+          <div class="form-group">
+            <label for="buyer-name">Nombre del vecino</label>
+            <input type="text" id="buyer-name" placeholder="Ej. Elena Vargas" />
+          </div>
+          <div class="form-group">
+            <label for="buyer-dni">DNI para recojo en mostrador</label>
+            <input type="text" id="buyer-dni" placeholder="Ej. 42589631" maxlength="8" />
+          </div>
+
+          <button id="confirm-order-btn" class="btn-primary" disabled>Confirmar Apartado</button>
+          <div id="order-alert" class="alert hidden" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: Boticas Cercanas -->
+    <section id="sec-boticas" class="view-section">
+      <h2 class="section-title">Boticas Afiliadas en el Distrito</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <span class="badge badge-free">Abierta hasta 11:00 PM</span>
+          <h3>Botica Salud Total</h3>
+          <p class="muted-text">Av. Grau 412 (a 250 m) • Tel: (01) 422-1190</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-free">Atención 24 Horas</span>
+          <h3>Botica San José</h3>
+          <p class="muted-text">Jr. Unión 285 (a 400 m) • Tel: (01) 422-8834</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-free">Abierta hasta 10:00 PM</span>
+          <h3>Botica VidaFarma</h3>
+          <p class="muted-text">Av. Bolognesi 610 (a 650 m) • Tel: (01) 421-5502</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: Mis Pedidos -->
+    <section id="sec-pedidos" class="view-section">
+      <h2 class="section-title">Mis Pedidos Apartados (Recojo Preferente)</h2>
+      <div id="orders-list" class="cards-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 4: Ayuda -->
+    <section id="sec-ayuda" class="view-section">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>¿Cuánto tiempo dura mi apartado?</h3>
+          <p class="muted-text">Tu medicamento queda separado durante 45 minutos para que acudas directamente a la ventanilla de recojo rápido con tu código.</p>
+        </article>
+        <article class="card">
+          <h3>¿Los genéricos tienen el mismo principio activo?</h3>
+          <p class="muted-text">Sí, todos los medicamentos genéricos mostrados cuentan con registro sanitario vigente y equivalencia terapéutica.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>MediStock Barrio</h4>
+        <p>Plataforma vecinal para consultar stock y precios reales en boticas independientes sin hacer filas.</p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul class="footer-links">
+          <li><button class="footer-link-btn" data-target="sec-buscar">Buscar medicamento</button></li>
+          <li><button class="footer-link-btn" data-target="sec-boticas">Boticas cercanas</button></li>
+          <li><button class="footer-link-btn" data-target="sec-pedidos">Mis pedidos</button></li>
+          <li><button class="footer-link-btn" data-target="sec-ayuda">Ayuda</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>Central Vecinal: (01) 610-4400</p>
+        <p>Lima, Perú</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MediStock Barrio — Prototipo Web Responsive HCI</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
